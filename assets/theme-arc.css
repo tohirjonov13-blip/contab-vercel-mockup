@@ -1,0 +1,218 @@
+/* ===========================================================
+   Arc Browser-inspired theme variant
+   Activated by html[data-theme-variant="arc"]
+   Trademark: vivid multi-color gradient "spaces" + very rounded UI.
+   =========================================================== */
+
+:root[data-theme-variant="arc"] {
+  --bg:        #fff8f0;          /* warm white with peachy tint */
+  --bg-soft:   #fef0e6;
+  --card:      #ffffff;
+  --card-alt:  #fefcf9;
+
+  --fg:        #1a1a1a;
+  --muted:     #555555;
+  --whisper:   #999999;
+
+  --accent:        #ff5b9e;       /* Arc magenta-pink */
+  --accent-hover:  #f04a8d;
+  --teal:          #00c2c8;
+  --coral:         #ff9966;
+  --amber:         #ffb84d;
+  --plum:          #8b5cf6;
+  --indigo:        #6366f1;
+
+  --border:    #f0e6dc;
+  --border-soft:#f7eee4;
+  --hover:     #fef0e6;
+  --active:    #fde2cc;
+  --ring:      rgba(255, 91, 158, 0.32);
+
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(255, 91, 158, .08);
+  --shadow-md: 0 8px 24px rgba(139, 92, 246, .12);
+  --shadow-lg: 0 16px 48px rgba(99, 102, 241, .18);
+  --shadow-accent: 0 8px 24px rgba(255, 91, 158, .35);
+
+  --badge-default-bg: #fef0e6;
+  --badge-default-fg: #1a1a1a;
+  --badge-done-bg:    #d4f7e5;
+  --badge-done-fg:    #006d3f;
+  --badge-inprogress-bg: #fff0c2;
+  --badge-inprogress-fg: #7a5300;
+  --badge-canceled-bg:#ffdce4;
+  --badge-canceled-fg:#a01055;
+  --badge-new-bg:     #e2e0ff;
+  --badge-new-fg:     #4338ca;
+}
+
+[data-theme-variant="arc"] html,
+[data-theme-variant="arc"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif !important;
+  letter-spacing: -0.013em !important;
+  font-feature-settings: "ss01" !important;
+}
+
+/* Vivid gradient mesh — Arc signature */
+[data-theme-variant="arc"] body {
+  background-color: var(--bg) !important;
+}
+[data-theme-variant="arc"] body::before {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(900px 600px at -8% -10%, rgba(255, 91, 158, .22), transparent 55%),
+    radial-gradient(820px 580px at 105% 0%, rgba(139, 92, 246, .20), transparent 55%),
+    radial-gradient(700px 500px at 100% 110%, rgba(0, 194, 200, .18), transparent 55%),
+    radial-gradient(750px 550px at -10% 105%, rgba(255, 184, 77, .15), transparent 55%) !important;
+}
+
+[data-theme-variant="arc"] h1, [data-theme-variant="arc"] h2,
+[data-theme-variant="arc"] h3, [data-theme-variant="arc"] h4 {
+  letter-spacing: -0.024em !important;
+  font-weight: 700 !important;
+}
+[data-theme-variant="arc"] h1.text-2xl { font-size: 30px !important; }
+
+/* Sidebar — soft rounded island with peachy translucency */
+[data-theme-variant="arc"] aside {
+  position: sticky !important;
+  top: 14px !important;
+  height: calc(100dvh - 28px) !important;
+  width: 232px !important;
+  margin: 14px 0 14px 14px !important;
+  padding: 14px 10px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(255, 91, 158, 0.12) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    0 4px 14px rgba(255, 91, 158, .08),
+    0 16px 40px rgba(139, 92, 246, .14) !important;
+}
+
+[data-theme-variant="arc"] aside > div:first-child .font-semibold::before {
+  background: #a3e635 !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18) !important;
+  width: 9px !important; height: 9px !important;
+}
+
+[data-theme-variant="arc"] aside nav a {
+  border-radius: 14px !important;
+  padding: 9px 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+}
+[data-theme-variant="arc"] aside nav a:hover {
+  background: rgba(255, 91, 158, 0.08) !important;
+  color: var(--accent) !important;
+}
+[data-theme-variant="arc"] aside nav a[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(255, 91, 158, 0.16), rgba(139, 92, 246, 0.14)) !important;
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="arc"] aside nav a[aria-current="page"] svg {
+  color: var(--accent) !important;
+}
+
+/* Buttons — soft pill with gradient primary */
+[data-theme-variant="arc"] .btn {
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border) !important;
+}
+[data-theme-variant="arc"] .btn:hover {
+  background: var(--hover) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+[data-theme-variant="arc"] .btn-primary {
+  background: linear-gradient(135deg, #ff5b9e, #ff7e7e) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--shadow-accent) !important;
+  padding: 10px 22px !important;
+}
+[data-theme-variant="arc"] .btn-primary:hover {
+  background: linear-gradient(135deg, #f04a8d, #f06a6a) !important;
+}
+
+/* Cards */
+[data-theme-variant="arc"] [class*="bg-[var(--card)]"] {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--border-soft) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="arc"] .rounded-md  { border-radius: 10px !important; }
+[data-theme-variant="arc"] .rounded-lg  { border-radius: 14px !important; }
+[data-theme-variant="arc"] .rounded-xl  { border-radius: 18px !important; }
+[data-theme-variant="arc"] .rounded-2xl { border-radius: 22px !important; }
+[data-theme-variant="arc"] .rounded-3xl { border-radius: 28px !important; }
+
+/* Inputs */
+[data-theme-variant="arc"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme-variant="arc"] textarea,
+[data-theme-variant="arc"] select {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+}
+[data-theme-variant="arc"] input:focus,
+[data-theme-variant="arc"] textarea:focus,
+[data-theme-variant="arc"] select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--ring) !important;
+}
+
+/* Pills */
+[data-theme-variant="arc"] .pill { border-radius: 999px !important; }
+[data-theme-variant="arc"] [class*="rounded-full"][style*="--badge-"] {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+/* Tables */
+[data-theme-variant="arc"] tbody tr:hover {
+  background: rgba(255, 91, 158, 0.04) !important;
+}
+
+[data-theme-variant="arc"] main, [data-theme-variant="arc"] main > * {
+  animation: none !important;
+}
+
+/* Templates picker */
+[data-theme-variant="arc"] .tt-card {
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+}
+[data-theme-variant="arc"] .tt-card:hover {
+  box-shadow: 0 8px 24px rgba(255, 91, 158, .15) !important;
+}
+[data-theme-variant="arc"] .tt-card-icon { border-radius: 12px !important; }
+[data-theme-variant="arc"] .tt-back { border-radius: 999px !important; }
+[data-theme-variant="arc"] .tt-item:hover {
+  background: rgba(255, 91, 158, 0.07) !important;
+  color: var(--accent) !important;
+}
+[data-theme-variant="arc"] aside img[alt="Contab"] { filter: none !important; }

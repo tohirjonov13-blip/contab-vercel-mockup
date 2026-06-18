@@ -1,0 +1,254 @@
+/* ===========================================================
+   Revolut-inspired theme variant (dark premium fintech)
+   Activated by html[data-theme-variant="revolut"]
+   =========================================================== */
+
+:root[data-theme-variant="revolut"] {
+  --bg:        #0c0c0c;
+  --bg-soft:   #161616;
+  --card:      #1a1a1a;
+  --card-alt:  #1f1f1f;
+
+  --fg:        #ffffff;
+  --muted:     #b3b3b3;
+  --whisper:   #808080;
+
+  --accent:        #0075eb;       /* Revolut electric blue */
+  --accent-hover:  #1e88fa;
+  --teal:          #00d4ff;
+  --coral:         #ff385c;
+  --amber:         #ffb800;
+  --neon-green:    #00ff85;
+  --plum:          #8b5cf6;
+
+  --border:    #2a2a2a;
+  --border-soft:#222222;
+  --hover:     #222222;
+  --active:    #2e2e2e;
+  --ring:      rgba(0, 117, 235, 0.4);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, .03);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, .4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, .6);
+  --shadow-accent: 0 8px 24px rgba(0, 117, 235, .4);
+
+  --badge-default-bg: #2a2a2a;
+  --badge-default-fg: #ffffff;
+  --badge-done-bg:    rgba(0, 255, 133, .14);
+  --badge-done-fg:    #00ff85;
+  --badge-inprogress-bg: rgba(255, 184, 0, .14);
+  --badge-inprogress-fg: #ffb800;
+  --badge-canceled-bg:rgba(255, 56, 92, .14);
+  --badge-canceled-fg:#ff385c;
+  --badge-new-bg:     rgba(0, 117, 235, .15);
+  --badge-new-fg:     #4da3ff;
+}
+
+[data-theme-variant="revolut"] html,
+[data-theme-variant="revolut"] body {
+  font-family: "Aeonik", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Inter", Arial, sans-serif !important;
+  background-color: var(--bg) !important;
+  color: var(--fg) !important;
+  letter-spacing: -0.01em !important;
+  font-feature-settings: normal !important;
+}
+
+/* Dark atmospheric blobs */
+[data-theme-variant="revolut"] body::before {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(900px 600px at 5% -10%, rgba(0, 117, 235, .10), transparent 55%),
+    radial-gradient(720px 480px at 100% 110%, rgba(0, 255, 133, .07), transparent 55%) !important;
+}
+
+[data-theme-variant="revolut"] h1, [data-theme-variant="revolut"] h2,
+[data-theme-variant="revolut"] h3, [data-theme-variant="revolut"] h4 {
+  letter-spacing: -0.022em !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="revolut"] h1.text-2xl { font-size: 28px !important; }
+
+/* Sidebar — pure black panel */
+[data-theme-variant="revolut"] aside {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100dvh !important;
+  width: 232px !important;
+  margin: 0 !important;
+  padding: 18px 12px !important;
+  background: #0a0a0a !important;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: 1px 0 0 rgba(255, 255, 255, .02) !important;
+  backdrop-filter: none !important;
+}
+[data-theme-variant="revolut"] aside > div:first-child {
+  padding: 8px 10px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+[data-theme-variant="revolut"] aside > div:first-child .font-semibold::before {
+  background: #a3e635 !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18) !important;
+  width: 8px !important; height: 8px !important;
+}
+[data-theme-variant="revolut"] aside img[alt="Contab"] {
+  filter: invert(1) !important;
+}
+
+[data-theme-variant="revolut"] aside nav a {
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+}
+[data-theme-variant="revolut"] aside nav a:hover {
+  background: var(--hover) !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="revolut"] aside nav a[aria-current="page"] {
+  background: rgba(0, 117, 235, 0.15) !important;
+  color: #4da3ff !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="revolut"] aside nav a[aria-current="page"] svg { color: #4da3ff !important; }
+
+/* Buttons */
+[data-theme-variant="revolut"] .btn {
+  border-radius: 999px !important;
+  padding: 10px 20px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border) !important;
+}
+[data-theme-variant="revolut"] .btn:hover {
+  background: var(--hover) !important;
+  border-color: var(--accent) !important;
+  transform: none !important;
+}
+[data-theme-variant="revolut"] .btn-primary {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--shadow-accent) !important;
+  padding: 11px 22px !important;
+}
+[data-theme-variant="revolut"] .btn-primary:hover { background: var(--accent-hover) !important; }
+
+/* Cards */
+[data-theme-variant="revolut"] [class*="bg-[var(--card)]"] {
+  background: var(--card) !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+[data-theme-variant="revolut"] .rounded-md  { border-radius: 8px !important; }
+[data-theme-variant="revolut"] .rounded-lg  { border-radius: 12px !important; }
+[data-theme-variant="revolut"] .rounded-xl  { border-radius: 16px !important; }
+[data-theme-variant="revolut"] .rounded-2xl { border-radius: 20px !important; }
+[data-theme-variant="revolut"] .rounded-3xl { border-radius: 24px !important; }
+
+/* Text colors */
+[data-theme-variant="revolut"] .text-muted { color: var(--muted) !important; }
+[data-theme-variant="revolut"] .text-fg { color: var(--fg) !important; }
+
+/* Inputs */
+[data-theme-variant="revolut"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme-variant="revolut"] textarea,
+[data-theme-variant="revolut"] select {
+  background: var(--bg-soft) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 11px 14px !important;
+  font-size: 14px !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="revolut"] input::placeholder { color: var(--whisper) !important; }
+[data-theme-variant="revolut"] input:focus,
+[data-theme-variant="revolut"] textarea:focus,
+[data-theme-variant="revolut"] select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--ring) !important;
+  background: var(--card) !important;
+}
+
+/* Pills */
+[data-theme-variant="revolut"] .pill {
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  background: var(--bg-soft) !important;
+  color: var(--muted) !important;
+}
+[data-theme-variant="revolut"] .pill--ok::before { background: var(--neon-green) !important; box-shadow: 0 0 8px rgba(0, 255, 133, .6) !important; }
+[data-theme-variant="revolut"] .pill--pending::before { background: var(--amber) !important; }
+[data-theme-variant="revolut"] .pill--reject::before { color: var(--coral) !important; }
+
+[data-theme-variant="revolut"] [class*="rounded-full"][style*="--badge-"] {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+/* Tables */
+[data-theme-variant="revolut"] thead th {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: var(--whisper) !important;
+  font-weight: 600 !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+[data-theme-variant="revolut"] tbody tr {
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+[data-theme-variant="revolut"] tbody tr:hover { background: var(--hover) !important; }
+[data-theme-variant="revolut"] tbody td { color: var(--fg) !important; }
+
+/* Borders generally darken */
+[data-theme-variant="revolut"] .border,
+[data-theme-variant="revolut"] [class*="border-["] { border-color: var(--border) !important; }
+
+[data-theme-variant="revolut"] main, [data-theme-variant="revolut"] main > * { animation: none !important; }
+
+/* Templates picker */
+[data-theme-variant="revolut"] .tt-card {
+  background: var(--card) !important;
+  border-radius: 18px !important;
+  border-color: var(--border) !important;
+}
+[data-theme-variant="revolut"] .tt-card-icon { border-radius: 10px !important; }
+[data-theme-variant="revolut"] .tt-card-count {
+  background: var(--bg-soft) !important;
+  color: var(--muted) !important;
+}
+[data-theme-variant="revolut"] .tt-card-title { color: var(--fg) !important; }
+[data-theme-variant="revolut"] .tt-item { color: var(--muted) !important; }
+[data-theme-variant="revolut"] .tt-item:hover {
+  background: var(--hover) !important;
+  color: var(--accent) !important;
+}
+[data-theme-variant="revolut"] .tt-item-dot { background: var(--whisper) !important; }
+[data-theme-variant="revolut"] .tt-item:hover .tt-item-dot { background: var(--accent) !important; }
+[data-theme-variant="revolut"] .tt-back {
+  background: var(--card) !important;
+  border-color: var(--border) !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="revolut"] .tt-titles h1 { color: var(--fg) !important; }
+[data-theme-variant="revolut"] .tt-titles p { color: var(--muted) !important; }

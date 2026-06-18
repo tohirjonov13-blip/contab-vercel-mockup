@@ -1,0 +1,284 @@
+/* ===========================================================
+   Stripe-inspired theme variant
+   Activated by html[data-theme-variant="stripe"]
+   =========================================================== */
+
+:root[data-theme-variant="stripe"] {
+  /* surfaces */
+  --bg:        #f6f9fc;          /* Stripe's cool blue-gray */
+  --bg-soft:   #eff4f9;
+  --card:      #ffffff;
+  --card-alt:  #fafbfd;
+
+  /* text */
+  --fg:        #0a2540;          /* Stripe dark navy */
+  --muted:     #4a5568;
+  --whisper:   #8898aa;
+
+  /* accents — Stripe palette */
+  --accent:        #635bff;       /* Stripe purple */
+  --accent-hover:  #5851ee;
+  --teal:          #00d4ff;
+  --coral:         #ff5996;       /* Stripe pink */
+  --amber:         #f5be58;
+  --plum:          #a86bff;
+  --emerald:       #10b981;
+
+  /* lines / states */
+  --border:    #e3e8ee;
+  --border-soft:#edf1f6;
+  --hover:     #eff4f9;
+  --active:    #e3eaf2;
+  --ring:      rgba(99, 91, 255, 0.28);
+
+  /* radii — sharper, more technical */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+  --r-pill: 6px;                  /* Stripe uses RECT buttons, not pills */
+
+  /* shadows — crisp, layered */
+  --shadow-sm: 0 1px 2px rgba(10, 37, 64, .04), 0 1px 3px rgba(10, 37, 64, .04);
+  --shadow-md: 0 2px 5px rgba(10, 37, 64, .05), 0 7px 14px rgba(10, 37, 64, .05);
+  --shadow-lg: 0 4px 10px rgba(10, 37, 64, .06), 0 14px 28px rgba(10, 37, 64, .08);
+  --shadow-accent: 0 4px 12px rgba(99, 91, 255, .35);
+
+  /* badges */
+  --badge-default-bg: #edf1f6;
+  --badge-default-fg: #4a5568;
+  --badge-done-bg:    #c8eed9;
+  --badge-done-fg:    #006d3a;
+  --badge-inprogress-bg: #fde8c0;
+  --badge-inprogress-fg: #7a4b00;
+  --badge-canceled-bg:#ffd6e2;
+  --badge-canceled-fg:#9b0040;
+  --badge-new-bg:     #dad8ff;
+  --badge-new-fg:     #3d33d6;
+}
+
+/* ---------- Typography ---------- */
+[data-theme-variant="stripe"] html,
+[data-theme-variant="stripe"] body {
+  font-family: "Sohne", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+  letter-spacing: -0.011em !important;
+  font-feature-settings: normal !important;
+}
+
+[data-theme-variant="stripe"] h1,
+[data-theme-variant="stripe"] h2,
+[data-theme-variant="stripe"] h3,
+[data-theme-variant="stripe"] h4 {
+  letter-spacing: -0.022em !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="stripe"] h1.text-2xl,
+[data-theme-variant="stripe"] h1[class*="text-2xl"] {
+  font-size: 28px !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* ---------- Stripe signature gradient mesh background ---------- */
+[data-theme-variant="stripe"] body {
+  background-color: var(--bg) !important;
+}
+[data-theme-variant="stripe"] body::before {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(820px 540px at 8% -10%, rgba(99, 91, 255, .12), transparent 55%),
+    radial-gradient(720px 480px at 100% 12%, rgba(0, 212, 255, .10), transparent 60%),
+    radial-gradient(900px 600px at 90% 110%, rgba(255, 89, 150, .07), transparent 60%) !important;
+}
+
+/* ---------- Sidebar — pure white with crisp right border ---------- */
+[data-theme-variant="stripe"] aside {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100dvh !important;
+  width: 232px !important;
+  margin: 0 !important;
+  padding: 18px 14px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-theme-variant="stripe"] aside > div:first-child {
+  padding: 8px 10px 14px !important;
+  border-bottom: 1px solid var(--border-soft);
+}
+[data-theme-variant="stripe"] aside > div:first-child .font-semibold::before {
+  background: #a3e635 !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18) !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+[data-theme-variant="stripe"] aside nav a {
+  border-radius: 6px !important;
+  padding: 7px 10px !important;
+  color: var(--muted) !important;
+  font-weight: 500 !important;
+  font-size: 13.5px !important;
+}
+[data-theme-variant="stripe"] aside nav a:hover {
+  background: var(--hover) !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="stripe"] aside nav a[aria-current="page"] {
+  background: rgba(99, 91, 255, 0.08) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  box-shadow: inset 2px 0 0 var(--accent) !important;
+  border-radius: 6px !important;
+}
+[data-theme-variant="stripe"] aside nav a[aria-current="page"] svg {
+  color: var(--accent) !important;
+}
+
+/* ---------- Buttons — solid Stripe purple, sharp 6px corners ---------- */
+[data-theme-variant="stripe"] .btn,
+[data-theme-variant="stripe"] button.btn,
+[data-theme-variant="stripe"] a.btn {
+  border-radius: 6px !important;
+  padding: 8px 14px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="stripe"] .btn:hover {
+  background: var(--hover) !important;
+  transform: none !important;
+  border-color: #cdd5df !important;
+}
+[data-theme-variant="stripe"] .btn-primary {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--shadow-accent), inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+  padding: 9px 16px !important;
+}
+[data-theme-variant="stripe"] .btn-primary:hover {
+  background: var(--accent-hover) !important;
+}
+
+/* ---------- Cards — crisp, not rounded ---------- */
+[data-theme-variant="stripe"] [class*="bg-[var(--card)]"],
+[data-theme-variant="stripe"] .bg-\[var\(--card\)\] {
+  background: var(--card) !important;
+  border-radius: var(--r-xl) !important;
+  border: 1px solid var(--border-soft) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+[data-theme-variant="stripe"] .rounded-md  { border-radius: var(--r-sm) !important; }
+[data-theme-variant="stripe"] .rounded-lg  { border-radius: var(--r-md) !important; }
+[data-theme-variant="stripe"] .rounded-xl  { border-radius: var(--r-lg) !important; }
+[data-theme-variant="stripe"] .rounded-2xl { border-radius: var(--r-xl) !important; }
+[data-theme-variant="stripe"] .rounded-3xl { border-radius: 14px !important; }
+[data-theme-variant="stripe"] .rounded-full{ border-radius: 999px !important; }
+
+/* ---------- Inputs ---------- */
+[data-theme-variant="stripe"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme-variant="stripe"] textarea,
+[data-theme-variant="stripe"] select {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="stripe"] input:focus,
+[data-theme-variant="stripe"] textarea:focus,
+[data-theme-variant="stripe"] select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--ring), var(--shadow-sm) !important;
+}
+
+/* ---------- Status pills — Stripe-flat with strong borders ---------- */
+[data-theme-variant="stripe"] .pill {
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+[data-theme-variant="stripe"] .pill--ok::before,
+[data-theme-variant="stripe"] .pill--pending::before,
+[data-theme-variant="stripe"] .pill--reject::before {
+  display: none !important;
+}
+
+/* round-full status badges (used on home/tickets) — keep rounded but tighter */
+[data-theme-variant="stripe"] [class*="rounded-full"][style*="--badge-"] {
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+}
+
+/* ---------- Tables ---------- */
+[data-theme-variant="stripe"] thead th {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  background: var(--bg-soft) !important;
+}
+[data-theme-variant="stripe"] tbody tr:hover {
+  background: var(--hover) !important;
+}
+[data-theme-variant="stripe"] tbody td {
+  font-size: 13.5px !important;
+}
+
+/* ---------- Disable Knopka stagger animation ---------- */
+[data-theme-variant="stripe"] main,
+[data-theme-variant="stripe"] main > * {
+  animation: none !important;
+}
+
+/* ---------- Templates picker ---------- */
+[data-theme-variant="stripe"] .tt-card {
+  border-radius: 10px !important;
+  border-color: var(--border-soft) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="stripe"] .tt-card:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 4px 12px rgba(99, 91, 255, .12) !important;
+}
+[data-theme-variant="stripe"] .tt-card-icon {
+  border-radius: 6px !important;
+}
+[data-theme-variant="stripe"] .tt-card-count {
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+[data-theme-variant="stripe"] .tt-back {
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+[data-theme-variant="stripe"] .tt-item:hover {
+  background: rgba(99, 91, 255, 0.07) !important;
+  color: var(--accent) !important;
+}
+[data-theme-variant="stripe"] .tt-item:hover .tt-item-dot {
+  background: var(--accent) !important;
+}
+
+/* ---------- Brand logo unchanged ---------- */
+[data-theme-variant="stripe"] aside img[alt="Contab"] { filter: none !important; }

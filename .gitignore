@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Editor/IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# Claude Code internals (memory, backups, scripts not needed in prod)
+.claude/
+
+# Local workflow skills (not part of design deliverable)
+Скилы/
+
+# Misc
+*.log
+node_modules/

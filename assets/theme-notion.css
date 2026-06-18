@@ -1,0 +1,226 @@
+/* ===========================================================
+   Notion-inspired theme variant — softer & modern (Onest)
+   Activated by html[data-theme-variant="notion"]
+   =========================================================== */
+
+@font-face {
+  font-family: "Onest";
+  src: url("./fonts/onest-cyr.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-04FF, U+0500-052F, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Onest";
+  src: url("./fonts/onest-lat.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root[data-theme-variant="notion"] {
+  --bg:        #ffffff;
+  --bg-soft:   #f7f6f3;
+  --card:      #ffffff;
+  --card-alt:  #fbfbfa;
+
+  --fg:        #37352f;
+  --muted:     #787774;
+  --whisper:   #b3b1ac;
+
+  --accent:        #2383e2;
+  --accent-hover:  #0b6dcc;
+  --teal:          #0f7b6c;
+  --coral:         #e03e3e;
+  --amber:         #cb8b16;
+  --plum:          #9065b0;
+
+  --border:    #ebebea;
+  --border-soft:#f0efed;
+  --hover:     #f1f0ee;
+  --active:    #e8e7e3;
+  --ring:      rgba(35, 131, 226, 0.24);
+
+  --r-sm: 3px;
+  --r-md: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 15, 15, .04);
+  --shadow-md: 0 4px 12px rgba(15, 15, 15, .06);
+  --shadow-lg: 0 10px 32px rgba(15, 15, 15, .08);
+  --shadow-accent: 0 2px 6px rgba(35, 131, 226, .2);
+
+  --badge-default-bg: #ebeced;
+  --badge-default-fg: #37352f;
+  --badge-done-bg:    #ddedea;
+  --badge-done-fg:    #0a7261;
+  --badge-inprogress-bg: #fadec9;
+  --badge-inprogress-fg: #854c1d;
+  --badge-canceled-bg:#ffe2dd;
+  --badge-canceled-fg:#a02d2d;
+  --badge-new-bg:     #d3e5ef;
+  --badge-new-fg:     #205d80;
+}
+
+[data-theme-variant="notion"] html,
+[data-theme-variant="notion"] body {
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
+  letter-spacing: -0.012em !important;
+  font-feature-settings: "ss01", "ss02" !important;
+}
+
+[data-theme-variant="notion"] body::before { display: none !important; }
+
+/* Headings stay in Onest — softer & rounder than the original serif */
+[data-theme-variant="notion"] h1,
+[data-theme-variant="notion"] h2,
+[data-theme-variant="notion"] h3,
+[data-theme-variant="notion"] h4 {
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.022em !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="notion"] h1.text-2xl { font-size: 28px !important; line-height: 1.18 !important; font-weight: 600 !important; }
+[data-theme-variant="notion"] h2 { font-size: 22px !important; font-weight: 600 !important; }
+[data-theme-variant="notion"] h3 { font-size: 18px !important; font-weight: 600 !important; }
+
+/* Sidebar — left rail, warm gray */
+[data-theme-variant="notion"] aside {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100dvh !important;
+  width: 240px !important;
+  margin: 0 !important;
+  padding: 14px 10px !important;
+  background: var(--bg-soft) !important;
+  border-right: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+[data-theme-variant="notion"] aside > div:first-child {
+  padding: 8px 8px 12px !important;
+  border-bottom: none !important;
+}
+[data-theme-variant="notion"] aside > div:first-child .font-semibold::before {
+  background: #a3e635 !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18) !important;
+  width: 7px !important; height: 7px !important;
+}
+[data-theme-variant="notion"] aside nav a {
+  border-radius: 4px !important;
+  padding: 5px 8px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="notion"] aside nav a:hover {
+  background: var(--hover) !important;
+}
+[data-theme-variant="notion"] aside nav a[aria-current="page"] {
+  background: var(--active) !important;
+  color: var(--fg) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="notion"] aside nav a svg { opacity: 0.7 !important; }
+
+/* Buttons */
+[data-theme-variant="notion"] .btn,
+[data-theme-variant="notion"] button.btn,
+[data-theme-variant="notion"] a.btn {
+  border-radius: 4px !important;
+  padding: 6px 12px !important;
+  font-weight: 500 !important;
+  font-size: 13.5px !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="notion"] .btn:hover {
+  background: var(--hover) !important;
+  transform: none !important;
+}
+[data-theme-variant="notion"] .btn-primary {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--shadow-accent) !important;
+  padding: 7px 14px !important;
+}
+[data-theme-variant="notion"] .btn-primary:hover { background: var(--accent-hover) !important; }
+
+/* Cards */
+[data-theme-variant="notion"] [class*="bg-[var(--card)]"] {
+  background: var(--card) !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--border-soft) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="notion"] .rounded-md  { border-radius: 3px !important; }
+[data-theme-variant="notion"] .rounded-lg  { border-radius: 4px !important; }
+[data-theme-variant="notion"] .rounded-xl  { border-radius: 6px !important; }
+[data-theme-variant="notion"] .rounded-2xl { border-radius: 8px !important; }
+
+/* Inputs */
+[data-theme-variant="notion"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme-variant="notion"] textarea,
+[data-theme-variant="notion"] select {
+  background: var(--bg-soft) !important;
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  padding: 7px 10px !important;
+  font-size: 14px !important;
+  box-shadow: inset 0 0 0 1px rgba(15, 15, 15, .08) !important;
+}
+[data-theme-variant="notion"] input:focus,
+[data-theme-variant="notion"] textarea:focus,
+[data-theme-variant="notion"] select:focus {
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--ring) !important;
+}
+
+/* Pills */
+[data-theme-variant="notion"] .pill {
+  border-radius: 3px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 2px 8px !important;
+}
+[data-theme-variant="notion"] .pill--ok::before,
+[data-theme-variant="notion"] .pill--pending::before,
+[data-theme-variant="notion"] .pill--reject::before { display: none !important; }
+[data-theme-variant="notion"] [class*="rounded-full"][style*="--badge-"] {
+  border-radius: 3px !important;
+  font-weight: 500 !important;
+  font-size: 11.5px !important;
+}
+
+/* Tables */
+[data-theme-variant="notion"] thead th {
+  font-size: 12px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--muted) !important;
+  font-weight: 500 !important;
+}
+[data-theme-variant="notion"] tbody tr:hover { background: var(--hover) !important; }
+
+[data-theme-variant="notion"] main,
+[data-theme-variant="notion"] main > * { animation: none !important; }
+
+/* Templates picker */
+[data-theme-variant="notion"] .tt-card {
+  border-radius: 6px !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="notion"] .tt-card-icon { border-radius: 4px !important; }
+[data-theme-variant="notion"] .tt-card-count { border-radius: 3px !important; }
+[data-theme-variant="notion"] .tt-back { border-radius: 4px !important; }
+[data-theme-variant="notion"] aside img[alt="Contab"] { filter: none !important; }

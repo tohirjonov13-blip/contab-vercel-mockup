@@ -1,0 +1,232 @@
+/* ===========================================================
+   QuickBooks-inspired theme variant (professional accounting)
+   Activated by html[data-theme-variant="quickbooks"]
+   =========================================================== */
+
+:root[data-theme-variant="quickbooks"] {
+  --bg:        #f3f5f7;
+  --bg-soft:   #eaeef2;
+  --card:      #ffffff;
+  --card-alt:  #f8fafb;
+
+  --fg:        #393a3d;
+  --muted:     #5e6b73;
+  --whisper:   #9ba6ad;
+
+  --accent:        #2ca01c;       /* QuickBooks green */
+  --accent-hover:  #248c14;
+  --teal:          #0077c5;       /* Intuit blue */
+  --coral:         #d52b1e;       /* QB red */
+  --amber:         #ffc20e;
+  --plum:          #6e5fae;
+
+  --border:    #c9c9c9;
+  --border-soft:#dadada;
+  --hover:     #ebeef0;
+  --active:    #e0e4e7;
+  --ring:      rgba(44, 160, 28, 0.28);
+
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(33, 33, 33, .06);
+  --shadow-md: 0 2px 8px rgba(33, 33, 33, .08);
+  --shadow-lg: 0 8px 24px rgba(33, 33, 33, .12);
+  --shadow-accent: 0 2px 6px rgba(44, 160, 28, .25);
+
+  --badge-default-bg: #ebeef0;
+  --badge-default-fg: #393a3d;
+  --badge-done-bg:    #d5edd2;
+  --badge-done-fg:    #1a6d0e;
+  --badge-inprogress-bg: #fff2c2;
+  --badge-inprogress-fg: #875f00;
+  --badge-canceled-bg:#fbd5d2;
+  --badge-canceled-fg:#9b1414;
+  --badge-new-bg:     #cfe5f4;
+  --badge-new-fg:     #00598f;
+}
+
+[data-theme-variant="quickbooks"] html,
+[data-theme-variant="quickbooks"] body {
+  font-family: "AvenirNextforINTUIT", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+  letter-spacing: -0.005em !important;
+  font-feature-settings: normal !important;
+}
+
+[data-theme-variant="quickbooks"] body::before { display: none !important; }
+
+[data-theme-variant="quickbooks"] h1, [data-theme-variant="quickbooks"] h2,
+[data-theme-variant="quickbooks"] h3, [data-theme-variant="quickbooks"] h4 {
+  letter-spacing: -0.015em !important;
+  font-weight: 600 !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="quickbooks"] h1.text-2xl { font-size: 24px !important; }
+
+/* Sidebar — top-anchored green-trim panel */
+[data-theme-variant="quickbooks"] aside {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100dvh !important;
+  width: 244px !important;
+  margin: 0 !important;
+  padding: 14px 10px !important;
+  background: var(--card) !important;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  position: relative !important;
+}
+[data-theme-variant="quickbooks"] aside::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--accent);
+}
+[data-theme-variant="quickbooks"] aside > div:first-child {
+  padding: 12px 10px 14px !important;
+  border-bottom: 1px solid var(--border-soft) !important;
+}
+[data-theme-variant="quickbooks"] aside > div:first-child .font-semibold::before {
+  background: #a3e635 !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18) !important;
+  width: 8px !important; height: 8px !important;
+}
+
+[data-theme-variant="quickbooks"] aside nav a {
+  border-radius: 4px !important;
+  padding: 9px 12px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="quickbooks"] aside nav a:hover {
+  background: var(--hover) !important;
+}
+[data-theme-variant="quickbooks"] aside nav a[aria-current="page"] {
+  background: rgba(44, 160, 28, 0.10) !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 var(--accent) !important;
+}
+[data-theme-variant="quickbooks"] aside nav a[aria-current="page"] svg { color: var(--accent) !important; }
+
+/* Buttons */
+[data-theme-variant="quickbooks"] .btn {
+  border-radius: 4px !important;
+  padding: 8px 16px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  background: var(--card) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="quickbooks"] .btn:hover {
+  background: var(--hover) !important;
+  transform: none !important;
+}
+[data-theme-variant="quickbooks"] .btn-primary {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: var(--shadow-accent) !important;
+  padding: 9px 18px !important;
+}
+[data-theme-variant="quickbooks"] .btn-primary:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+/* Cards */
+[data-theme-variant="quickbooks"] [class*="bg-[var(--card)]"] {
+  background: var(--card) !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border-soft) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="quickbooks"] .rounded-md  { border-radius: 4px !important; }
+[data-theme-variant="quickbooks"] .rounded-lg  { border-radius: 6px !important; }
+[data-theme-variant="quickbooks"] .rounded-xl  { border-radius: 8px !important; }
+[data-theme-variant="quickbooks"] .rounded-2xl { border-radius: 10px !important; }
+[data-theme-variant="quickbooks"] .rounded-3xl { border-radius: 14px !important; }
+
+/* Inputs */
+[data-theme-variant="quickbooks"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme-variant="quickbooks"] textarea,
+[data-theme-variant="quickbooks"] select {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+  font-size: 14px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .04) !important;
+}
+[data-theme-variant="quickbooks"] input:focus,
+[data-theme-variant="quickbooks"] textarea:focus,
+[data-theme-variant="quickbooks"] select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--ring) !important;
+}
+
+/* Pills */
+[data-theme-variant="quickbooks"] .pill {
+  border-radius: 4px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+[data-theme-variant="quickbooks"] .pill--ok::before,
+[data-theme-variant="quickbooks"] .pill--pending::before,
+[data-theme-variant="quickbooks"] .pill--reject::before { display: none !important; }
+[data-theme-variant="quickbooks"] [class*="rounded-full"][style*="--badge-"] {
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  font-size: 10.5px !important;
+}
+
+/* Tables */
+[data-theme-variant="quickbooks"] thead th {
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  background: var(--bg-soft) !important;
+  border-bottom: 2px solid var(--border) !important;
+}
+[data-theme-variant="quickbooks"] tbody tr:hover { background: var(--hover) !important; }
+[data-theme-variant="quickbooks"] tbody td { border-bottom: 1px solid var(--border-soft) !important; }
+
+[data-theme-variant="quickbooks"] main, [data-theme-variant="quickbooks"] main > * { animation: none !important; }
+
+/* Templates picker */
+[data-theme-variant="quickbooks"] .tt-card {
+  border-radius: 6px !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme-variant="quickbooks"] .tt-card:hover {
+  border-color: var(--accent) !important;
+}
+[data-theme-variant="quickbooks"] .tt-card-icon { border-radius: 4px !important; }
+[data-theme-variant="quickbooks"] .tt-card-count {
+  border-radius: 3px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+[data-theme-variant="quickbooks"] .tt-back { border-radius: 4px !important; font-weight: 600 !important; }
+[data-theme-variant="quickbooks"] .tt-item:hover {
+  background: rgba(44, 160, 28, 0.08) !important;
+  color: var(--accent) !important;
+}
+[data-theme-variant="quickbooks"] aside img[alt="Contab"] { filter: none !important; }

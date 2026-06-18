@@ -1,0 +1,310 @@
+/* ===========================================================
+   Vercel-inspired theme variant
+   Activated by html[data-theme-variant="vercel"]
+   =========================================================== */
+
+:root[data-theme-variant="vercel"] {
+  --bg:        #ffffff;
+  --bg-soft:   #fafafa;
+  --card:      #ffffff;
+  --card-alt:  #fafafa;
+
+  --fg:        #000000;
+  --muted:     #666666;
+  --whisper:   #a3a3a3;
+
+  --accent:        #000000;
+  --accent-hover:  #171717;
+  --teal:          #007aff;
+  --coral:         #ee0000;
+  --amber:         #f5a623;
+  --plum:          #7928ca;
+  --success:       #0070f3;
+
+  --border:    #eaeaea;
+  --border-soft:#f0f0f0;
+  --hover:     #fafafa;
+  --active:    #f0f0f0;
+  --ring:      rgba(0, 0, 0, 0.18);
+
+  --r-sm: 5px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, .06);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, .1);
+  --shadow-accent: 0 4px 14px rgba(0, 0, 0, .25);
+
+  --badge-default-bg: #f0f0f0;
+  --badge-default-fg: #000;
+  --badge-done-bg:    #d3f3df;
+  --badge-done-fg:    #006936;
+  --badge-inprogress-bg: #fff3d6;
+  --badge-inprogress-fg: #7a5300;
+  --badge-canceled-bg:#fdd5d5;
+  --badge-canceled-fg:#7a0000;
+  --badge-new-bg:     #d6e8ff;
+  --badge-new-fg:     #003c92;
+}
+
+[data-theme-variant="vercel"] html,
+[data-theme-variant="vercel"] body {
+  font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+  letter-spacing: -0.011em !important;
+  font-feature-settings: "cv11", "ss03" !important;
+}
+
+[data-theme-variant="vercel"] body::before { display: none !important; }
+
+/* Home only — soft beige background */
+html[data-theme-variant="vercel"] body[data-page="home"] {
+  background-color: #faf6ec !important;
+}
+
+[data-theme-variant="vercel"] h1, [data-theme-variant="vercel"] h2,
+[data-theme-variant="vercel"] h3, [data-theme-variant="vercel"] h4 {
+  letter-spacing: -0.028em !important;
+  font-weight: 700 !important;
+}
+[data-theme-variant="vercel"] h1.text-2xl { font-size: 28px !important; }
+
+/* Sidebar — minimal flat */
+[data-theme-variant="vercel"] aside {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100dvh !important;
+  width: 230px !important;
+  margin: 0 !important;
+  padding: 16px 12px !important;
+  background: var(--card) !important;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+[data-theme-variant="vercel"] aside > div:first-child .font-semibold::before {
+  background: #a3e635 !important;
+  box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18) !important;
+  width: 7px !important; height: 7px !important;
+}
+[data-theme-variant="vercel"] aside nav a {
+  border-radius: 6px !important;
+  padding: 7px 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--muted) !important;
+}
+[data-theme-variant="vercel"] aside nav a:hover {
+  background: var(--hover) !important;
+  color: var(--fg) !important;
+}
+[data-theme-variant="vercel"] aside nav a[aria-current="page"] {
+  background: var(--bg-soft) !important;
+  color: var(--fg) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="vercel"] aside nav a[aria-current="page"] svg {
+  color: var(--fg) !important;
+}
+
+/* Buttons — sharp black-on-white */
+[data-theme-variant="vercel"] .btn,
+[data-theme-variant="vercel"] button.btn,
+[data-theme-variant="vercel"] a.btn {
+  border-radius: 6px !important;
+  padding: 7px 14px !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="vercel"] .btn:hover {
+  background: var(--hover) !important;
+  border-color: #ccc !important;
+  transform: none !important;
+}
+[data-theme-variant="vercel"] .btn-primary {
+  background: var(--fg) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--fg) !important;
+  box-shadow: none !important;
+  padding: 8px 16px !important;
+}
+[data-theme-variant="vercel"] .btn-primary:hover {
+  background: var(--accent-hover) !important;
+  border-color: var(--accent-hover) !important;
+}
+
+/* Cards — flat */
+[data-theme-variant="vercel"] [class*="bg-[var(--card)]"] {
+  background: var(--card) !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="vercel"] .rounded-md  { border-radius: 5px !important; }
+[data-theme-variant="vercel"] .rounded-lg  { border-radius: 6px !important; }
+[data-theme-variant="vercel"] .rounded-xl  { border-radius: 8px !important; }
+[data-theme-variant="vercel"] .rounded-2xl { border-radius: 10px !important; }
+[data-theme-variant="vercel"] .rounded-3xl { border-radius: 12px !important; }
+
+/* Inputs */
+[data-theme-variant="vercel"] input:not([type="checkbox"]):not([type="radio"]),
+[data-theme-variant="vercel"] textarea,
+[data-theme-variant="vercel"] select {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  padding: 7px 12px !important;
+  font-size: 14px !important;
+}
+[data-theme-variant="vercel"] input:focus,
+[data-theme-variant="vercel"] textarea:focus,
+[data-theme-variant="vercel"] select:focus {
+  border-color: var(--fg) !important;
+  box-shadow: 0 0 0 3px var(--ring) !important;
+}
+
+/* Status pills — soft rounded squircle (per reference screenshots) */
+[data-theme-variant="vercel"] .pill {
+  border-radius: 12px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 4px 11px !important;
+  border: none !important;
+}
+[data-theme-variant="vercel"] .pill--ok::before,
+[data-theme-variant="vercel"] .pill--pending::before,
+[data-theme-variant="vercel"] .pill--reject::before { display: none !important; }
+html[data-theme-variant="vercel"] span[style*="var(--badge-"],
+html[data-theme-variant="vercel"] span[class*="rounded-full"][style*="--badge"] {
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  padding: 4px 11px !important;
+}
+
+/* Tables */
+[data-theme-variant="vercel"] thead th {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--muted) !important;
+  font-weight: 500 !important;
+  background: var(--bg-soft) !important;
+}
+[data-theme-variant="vercel"] tbody tr:hover {
+  background: var(--hover) !important;
+}
+
+/* Monospaced numerals — Vercel signature */
+[data-theme-variant="vercel"] .text-2xl,
+[data-theme-variant="vercel"] [class*="text-right"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Disable Knopka animation */
+[data-theme-variant="vercel"] main,
+[data-theme-variant="vercel"] main > * { animation: none !important; }
+
+/* Templates picker */
+[data-theme-variant="vercel"] .tt-card {
+  border-radius: 8px !important;
+  border-color: var(--border) !important;
+}
+[data-theme-variant="vercel"] .tt-card:hover {
+  border-color: var(--fg) !important;
+  box-shadow: none !important;
+}
+[data-theme-variant="vercel"] .tt-card-icon { border-radius: 6px !important; }
+[data-theme-variant="vercel"] .tt-back { border-radius: 6px !important; font-weight: 500 !important; }
+[data-theme-variant="vercel"] aside img[alt="Contab"] { filter: none !important; }
+
+/* ---------- Chat bubbles (ticket inside) — colorise out of B&W ---------- */
+/* Outgoing (justify-end): Vercel blue */
+html[data-theme-variant="vercel"] [class*="max-w-[80%"][class*="bg-[var(--accent)]"] {
+  background: #0070f3 !important;
+  color: #ffffff !important;
+  border-radius: 18px !important;
+  box-shadow: 0 1px 0 rgba(0, 112, 243, .14), 0 6px 16px rgba(0, 112, 243, .22) !important;
+}
+html[data-theme-variant="vercel"] [class*="max-w-[80%"][class*="bg-[var(--accent)]"] .text-\[var\(--bg\)\] {
+  color: #ffffff !important;
+}
+html[data-theme-variant="vercel"] [class*="max-w-[80%"][class*="bg-[var(--accent)]"] a[class*="bg-white/15"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+html[data-theme-variant="vercel"] [class*="max-w-[80%"][class*="bg-[var(--accent)]"] a[class*="bg-white/15"]:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Incoming (justify-start): warm light gray */
+html[data-theme-variant="vercel"] [class*="max-w-[80%"][class*="bg-[var(--card)]"] {
+  background: #f4f4f5 !important;
+  border-color: transparent !important;
+  border-radius: 18px !important;
+}
+/* author name only — keep timestamp gray */
+html[data-theme-variant="vercel"] [class*="max-w-[80%"][class*="bg-[var(--card)]"] .text-xs.font-medium.text-muted {
+  color: #0070f3 !important;
+  font-weight: 600 !important;
+}
+html[data-theme-variant="vercel"] [class*="max-w-[80%"][class*="bg-[var(--card)]"] [class*="text-[10px]"].text-muted {
+  color: #9ca3af !important;
+}
+
+/* ---------- Progress bar (ticket inside sidebar) — calm green ---------- */
+html[data-theme-variant="vercel"] [class*="h-1.5"][class*="rounded-full"][class*="bg-[var(--hover)]"] {
+  background: #f1f1f3 !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+}
+html[data-theme-variant="vercel"] [class*="h-1.5"][class*="rounded-full"] > [class*="h-full"][class*="bg-[var(--accent)]"] {
+  background: #22c55e !important;       /* green-500 — pleasant single tone */
+  border-radius: 999px !important;
+  box-shadow: 0 0 0 1px rgba(34, 197, 94, .12) !important;
+}
+
+/* ---------- Primary buttons — soft lime default, vibrant lime on hover ---------- */
+html[data-theme-variant="vercel"] .btn.btn-primary,
+html[data-theme-variant="vercel"] button.btn-primary,
+html[data-theme-variant="vercel"] a.btn-primary {
+  background: #d9f99d !important;       /* lime-200 — soft default */
+  color: #000000 !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 4px 12px rgba(190, 242, 100, .28) !important;
+  font-weight: 600 !important;
+  transition: background-color .18s ease, box-shadow .18s ease !important;
+}
+html[data-theme-variant="vercel"] .btn.btn-primary:hover:not(:disabled),
+html[data-theme-variant="vercel"] button.btn-primary:hover:not(:disabled),
+html[data-theme-variant="vercel"] a.btn-primary:hover {
+  background: #a3e635 !important;       /* lime-400 — vibrant on hover */
+  color: #000000 !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 8px 20px rgba(163, 230, 53, .45) !important;
+}
+html[data-theme-variant="vercel"] .btn.btn-primary:disabled,
+html[data-theme-variant="vercel"] button.btn-primary:disabled {
+  opacity: 0.55 !important;
+}
+
+/* ---------- Home metric digits — colour by purpose ---------- */
+/* Открытые тикеты (var(--accent)) → deeper green */
+html[data-theme-variant="vercel"] .text-2xl[style*="color: var(--accent)"] {
+  color: #15803d !important;
+}
+/* Ждут вашего ответа (var(--coral)) → pleasant yellow */
+html[data-theme-variant="vercel"] .text-2xl[style*="color: var(--coral)"] {
+  color: #eab308 !important;
+}
+/* Непрочитанные (var(--teal)) → light blue */
+html[data-theme-variant="vercel"] .text-2xl[style*="color: var(--teal)"] {
+  color: #60a5fa !important;
+}
